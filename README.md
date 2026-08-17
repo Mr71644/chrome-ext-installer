@@ -84,6 +84,23 @@ Collect these files from the failing machine (paths are also shown in the error 
 - Chrome requires Developer Mode for unpacked extensions; the installer toggles it (state persists)
 - Chinese Windows usernames are fully supported (the path is written via clipboard/ValuePattern, never per-char keystrokes)
 
+### Repository layout
+
+```
+├── build.ps1                           # build script (placeholder injection, BOM handling, DLL generation)
+├── demo/
+│   └── demo-extension.zip              # minimal demo extension to verify the pipeline
+├── src/
+│   ├── installer.nsi                   # NSIS template — {{EXT_NAME}} / {{EXT_FOLDER}} placeholders
+│   └── ui-install-review-extension.ps1 # UI automation driver
+└── docs/
+    └── 技术文档.md                      # full technical design document & troubleshooting (Chinese)
+```
+
+### License
+
+[MIT](LICENSE)
+
 ---
 
 <a id="中文"></a>
@@ -174,6 +191,8 @@ chrome-ext-installer/
 ├── demo/
 │   └── demo-extension.zip              # 最小演示扩展(验证管线用)
 ├── dist/                               # 构建产物 ChromeExtInstaller.exe(git 忽略)
+├── docs/
+│   └── 技术文档.md                      # 完整技术设计文档与踩坑记录
 ├── LICENSE                             # MIT
 ├── README.md
 └── src/
